@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>性格診断＆2026年占い</title>
+    <!-- Google Fonts: エレガントさと読みやすさ -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Cinzel:wght@500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="stars"></div>
+    <div class="twinkling"></div>
+
+    <main class="app-container">
+        
+        <!-- 1. スタート画面 -->
+        <section id="start-screen" class="screen active">
+            <div class="content-box">
+                <h1 class="main-title">Cosmic Soul<br><span class="subtitle">性格診断 & 2026年の予言</span></h1>
+                <p class="description">
+                    あなたの深層心理を星々に問いかけます。<br>
+                    10の質問に答えて、あなたの魂の形と<br>
+                    2026年に訪れる運命の言葉を受け取りましょう。
+                </p>
+                <div class="note">
+                    <small>※回答は保存されません。直感でお答えください。</small>
+                </div>
+                <button id="start-btn" class="primary-btn">診断をはじめる</button>
+            </div>
+        </section>
+
+        <!-- 2. 質問画面 -->
+        <section id="quiz-screen" class="screen">
+            <div class="progress-bar">
+                <div id="progress-fill"></div>
+            </div>
+            <div class="question-number">Q<span id="q-num">1</span> / 10</div>
+            
+            <div class="content-box fade-in">
+                <h2 id="question-text" class="question-text">ここに質問が入ります</h2>
+                
+                <div class="options-container">
+                    <!-- 選択肢 1〜5 -->
+                    <label class="option-label">
+                        <input type="radio" name="answer" value="1">
+                        <span class="custom-radio"></span>
+                        <span class="option-text">まったく<br>当てはまらない</span>
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="answer" value="2">
+                        <span class="custom-radio"></span>
+                        <span class="option-text">あまり<br>当てはまらない</span>
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="answer" value="3">
+                        <span class="custom-radio"></span>
+                        <span class="option-text">どちらとも<br>いえない</span>
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="answer" value="4">
+                        <span class="custom-radio"></span>
+                        <span class="option-text">やや<br>当てはまる</span>
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="answer" value="5">
+                        <span class="custom-radio"></span>
+                        <span class="option-text">とても<br>当てはまる</span>
+                    </label>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. 結果画面 -->
+        <section id="result-screen" class="screen">
+            <div class="content-box result-box fade-in">
+                <p class="result-header">あなたのタイプコード</p>
+                <h2 id="result-title" class="result-title">Analyzing...</h2>
+                
+                <!-- 画像プレースホルダー -->
+                <div class="result-image-container">
+                    <img id="result-img" src="" alt="結果画像" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+                    <div class="img-placeholder">Image Area</div>
+                </div>
+
+                <div class="result-text-area">
+                    <p id="result-desc" class="result-desc">診断結果を計算中...</p>
+                    
+                    <div class="fortune-box">
+                        <h3>2026年の一言</h3>
+                        <p id="result-fortune" class="fortune-msg">...</p>
+                    </div>
+                </div>
+
+                <button onclick="location.reload()" class="retry-btn">もう一度占う</button>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="main.js"></script>
+</body>
+</html>

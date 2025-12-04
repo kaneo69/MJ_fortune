@@ -1,0 +1,336 @@
+/* リセット & 基本設定 */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Zen Kaku Gothic New', sans-serif;
+    color: #fff;
+    background-color: #050510;
+    overflow-x: hidden;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* 宇宙背景アニメーション */
+.stars, .twinkling {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    width: 100%; height: 100%;
+    display: block;
+}
+
+.stars {
+    background: #000 url('http://www.script-tutorials.com/demos/360/images/stars.png') repeat top center;
+    z-index: -2;
+}
+
+.twinkling {
+    background: transparent url('http://www.script-tutorials.com/demos/360/images/twinkling.png') repeat top center;
+    z-index: -1;
+    animation: move-twink-back 200s linear infinite;
+    opacity: 0.6;
+}
+
+@keyframes move-twink-back {
+    from {background-position:0 0;}
+    to {background-position:-10000px 5000px;}
+}
+
+/* コンテナ設定 */
+.app-container {
+    width: 100%;
+    max-width: 600px;
+    padding: 20px;
+    position: relative;
+    z-index: 1;
+}
+
+/* 画面切り替え制御 */
+.screen {
+    display: none;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.screen.active {
+    display: block;
+    opacity: 1;
+}
+
+/* コンテンツボックス (グラスモーフィズム) */
+.content-box {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+    padding: 40px 30px;
+    text-align: center;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+}
+
+/* テキストスタイル */
+.main-title {
+    font-family: 'Cinzel', serif;
+    font-size: 2.5rem;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+    text-shadow: 0 0 10px rgba(169, 137, 255, 0.6);
+}
+
+.subtitle {
+    font-size: 1rem;
+    font-family: 'Zen Kaku Gothic New', sans-serif;
+    font-weight: 400;
+    display: block;
+    margin-top: 10px;
+    letter-spacing: 0.1em;
+    opacity: 0.9;
+}
+
+.description {
+    line-height: 1.8;
+    margin-bottom: 30px;
+    font-size: 0.95rem;
+    color: #e0e0e0;
+}
+
+.note {
+    font-size: 0.8rem;
+    color: #aaa;
+    margin-bottom: 30px;
+}
+
+/* ボタン */
+button {
+    cursor: pointer;
+    font-family: 'Zen Kaku Gothic New', sans-serif;
+    transition: all 0.3s ease;
+    outline: none;
+}
+
+.primary-btn {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none;
+    color: white;
+    padding: 15px 50px;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+    box-shadow: 0 5px 15px rgba(118, 75, 162, 0.4);
+}
+
+.primary-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(118, 75, 162, 0.6);
+}
+
+/* 質問画面 */
+.progress-bar {
+    width: 100%;
+    height: 4px;
+    background: rgba(255,255,255,0.1);
+    margin-bottom: 20px;
+    border-radius: 2px;
+}
+
+#progress-fill {
+    height: 100%;
+    width: 10%; /* JSで制御 */
+    background: #a989ff;
+    border-radius: 2px;
+    transition: width 0.3s ease;
+}
+
+.question-number {
+    text-align: center;
+    font-family: 'Cinzel', serif;
+    color: #a989ff;
+    margin-bottom: 10px;
+}
+
+.question-text {
+    font-size: 1.2rem;
+    font-weight: 500;
+    margin-bottom: 40px;
+    line-height: 1.6;
+    min-height: 3.2em; /* レイアウト崩れ防止 */
+}
+
+/* 5段階選択肢 */
+.options-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end; /* 下揃え */
+    margin-top: 20px;
+}
+
+.option-label {
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 18%;
+    position: relative;
+}
+
+.option-label input {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+}
+
+/* ラジオボタンのカスタムデザイン */
+.custom-radio {
+    width: 20px;
+    height: 20px;
+    background-color: transparent;
+    border: 2px solid #a989ff;
+    border-radius: 50%;
+    margin-bottom: 10px;
+    transition: all 0.2s ease;
+}
+
+/* サイズ差をつける（真ん中を小さく、端を大きくなど） */
+.option-label:nth-child(1) .custom-radio,
+.option-label:nth-child(5) .custom-radio { width: 30px; height: 30px; }
+.option-label:nth-child(2) .custom-radio,
+.option-label:nth-child(4) .custom-radio { width: 24px; height: 24px; }
+
+/* 選択時のスタイル */
+.option-label input:checked ~ .custom-radio {
+    background-color: #a989ff;
+    box-shadow: 0 0 10px #a989ff;
+    transform: scale(1.1);
+}
+
+.option-text {
+    font-size: 0.7rem;
+    color: #ccc;
+    line-height: 1.3;
+}
+
+/* スマホ調整 */
+@media (max-width: 480px) {
+    .options-container {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+    .option-label {
+        width: 100%;
+        flex-direction: row-reverse;
+        justify-content: space-between;
+        padding: 10px;
+        background: rgba(255,255,255,0.05);
+        border-radius: 8px;
+    }
+    .option-text {
+        font-size: 0.9rem;
+        text-align: left;
+    }
+    .custom-radio {
+        margin-bottom: 0;
+        margin-left: 10px;
+        /* スマホ時はサイズ統一 */
+        width: 20px !important;
+        height: 20px !important;
+    }
+}
+
+/* 結果画面 */
+.result-header {
+    font-family: 'Cinzel', serif;
+    color: #a989ff;
+    font-size: 0.9rem;
+    margin-bottom: 5px;
+}
+
+.result-title {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    background: linear-gradient(to right, #fff, #a989ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.result-image-container {
+    margin: 20px auto;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 4px solid rgba(169, 137, 255, 0.3);
+    position: relative;
+    box-shadow: 0 0 20px rgba(169, 137, 255, 0.2);
+    display: flex;              /* 中身を中央揃えにする */
+    justify-content: center;    /* 左右中央 */
+    align-items: center;        /* 上下中央 */
+    background-color: #FFF;     /* 余白部分を白にする */    
+}
+
+#result-img {
+    width: 75%;
+    height: 75%;
+    object-fit: contain;
+    border-radius: 0; 
+}
+
+.img-placeholder {
+    display: none; /* 画像ロード失敗時に表示 */
+    width: 100%;
+    height: 100%;
+    background: #222;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #555;
+    font-size: 0.8rem;
+}
+
+.result-desc {
+    margin: 20px 0;
+    line-height: 1.8;
+    white-space: pre-wrap; /* 改行コードを反映 */
+}
+
+.fortune-box {
+    margin-top: 30px;
+    padding: 20px;
+    border: 1px solid #d4af37; /* ゴールド */
+    background: rgba(212, 175, 55, 0.1);
+    border-radius: 10px;
+}
+
+.fortune-box h3 {
+    color: #d4af37;
+    font-size: 1rem;
+    margin-bottom: 10px;
+    font-family: 'Cinzel', serif;
+}
+
+.fortune-msg {
+    font-weight: bold;
+    color: #fff;
+    font-size: 1.1rem;
+}
+
+.retry-btn {
+    margin-top: 40px;
+    background: transparent;
+    border: 1px solid #fff;
+    color: #fff;
+    padding: 10px 30px;
+    border-radius: 30px;
+}
+
+.retry-btn:hover {
+    background: #fff;
+    color: #000;
+}
